@@ -27,6 +27,17 @@
       <p id="php" class="status pending">Checking status.php…</p>
       <dl id="php-details"></dl>
     </section>
+
+    <section class="card">
+      <h2>4. Database (survives deploys)</h2>
+      <p id="db" class="status pending">Checking notes.php…</p>
+      <form id="note-form" hidden>
+        <input id="note-input" name="message" maxlength="200" placeholder="Write a test note" required>
+        <button type="submit">Add note</button>
+      </form>
+      <ul id="notes"></ul>
+      <p class="hint">Add a note, then change <code>version.json</code> and deploy again. Notes from the earlier version should still be listed.</p>
+    </section>
   </main>
   <script src="assets/app.js"></script>
 </body>

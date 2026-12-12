@@ -30,3 +30,46 @@ fetch('status.php?t=' + Date.now())
     });
   })
   .catch(function (e) { setStatus('php', false, e.message); });
+
+// Database check: list notes, and add new ones.
+function showNotes(data) {
+  setStatus('db', true, 'Connected to database "' + data.database + '": ' + data.total + ' note(s) stored');
+  var list = document.getElementById('notes');
+  list.innerHTML = '';
+  data.notes.forEach(function (n) {
+    var li = document.createElement('li');
+    var meta = document.createElement('span');
+    meta.className = 'meta';
+    meta.textContent = 'v' + n.site_version + ' · ' + n.created_at;
+    li.textContent = n.message + ' ';
+    li.appendChild(meta);
+    list.appendChild(li);
+  });
+  document.getElementById('note-form').hidden = false;
+}
+
+function handleNotes(r) {
+  return r.text().then(function (body) {
+    var data;
+    try { data = JSON.parse(body); } catch (e) { throw new Error('notes.php did not return JSON (is PHP running?)'); }
+    if (!data.ok) {
+      var msg = data.error + (data.searched ? ' Looked in: ' + data.searched.join(', ') : '');
+      throw new Error(msg);
+    }
+    showNotes(data);
+  });
+}
+
+function dbError(e) { setStatus('db', false, e.message); }
+
+fetch('notes.php?t=' + Date.now()).then(handleNotes).catch(dbError);
+
+document.getElementById('note-form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var input = document.getElementById('note-input');
+  var body = new URLSearchParams({ message: input.value });
+  fetch('notes.php', { method: 'POST', body: body })
+    .then(handleNotes)
+    .then(function () { input.value = ''; })
+    .catch(dbError);
+});

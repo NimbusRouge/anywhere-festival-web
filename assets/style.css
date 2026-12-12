@@ -26,3 +26,10 @@ code { background: #eee; padding: 0 .3em; border-radius: 4px; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; font-size: .9rem; }
 dt { color: #666; }
 dd { margin: 0; word-break: break-all; }
+form { display: flex; gap: .5rem; margin: .75rem 0 0; }
+form[hidden] { display: none; }
+input { flex: 1; padding: .45rem .6rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+button { padding: .45rem .9rem; border: 0; border-radius: 6px; background: #222; color: #fff; font: inherit; cursor: pointer; }
+#notes { margin: .75rem 0 0; padding-left: 1.2rem; }
+#notes li { margin-bottom: .25rem; }
+.meta { color: #888; font-size: .8rem; }
