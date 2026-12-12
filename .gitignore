@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+
+# Real database details never go in the repo (see README)
+anywhere-db-config.php
