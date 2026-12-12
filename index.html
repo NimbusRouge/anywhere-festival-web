@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anywhere Festival – Deployment Test</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main>
+    <h1>Anywhere Festival</h1>
+    <p class="lede">Deployment test page</p>
+
+    <section class="card">
+      <h2>1. Static files</h2>
+      <p class="status ok">✔ This HTML page and its stylesheet loaded.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Deployed version</h2>
+      <p id="version" class="status pending">Checking version.json…</p>
+      <p class="hint">Change <code>version.json</code>, push, and reload this page. If the number changes, deploys are working.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. PHP</h2>
+      <p id="php" class="status pending">Checking status.php…</p>
+      <dl id="php-details"></dl>
+    </section>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
